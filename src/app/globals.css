@@ -1,0 +1,229 @@
+*:focus{
+  outline: none;
+}
+.header-wrapper{
+    display: flex;
+    justify-content: space-between;
+
+}
+.header-wrapper ul {
+ display:flex;
+
+}
+.header-wrapper ul li{
+  list-style-type: none;
+  padding: 5px;
+
+}
+.header-wrapper ul li a{
+    text-decoration: none;
+        margin: 5px;
+}
+.header-wrapper ul li button{
+    background-color: transparent;
+    border:none;
+    color: blueviolet;
+    font-size: 16px;
+    cursor: pointer;
+}
+.footer-wrapper{
+    position:fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    background-color: white;
+}
+
+
+.input-wrapper{
+ margin:10px;
+}
+.input-field{
+  width: 200px;
+  height: 30px;
+}
+.button{
+  width: 200px;
+  height: 30px;
+}
+.container{
+  text-align: center;
+}
+.button-link{
+  border:0;
+  cursor: pointer;
+  background-color: transparent;
+  color:skyblue;
+  margin: 20px;
+}
+.input-error{
+    position: absolute;
+    padding:8px;
+    color: red;
+    font-size: 14px;;
+}
+table, th,td{
+  border: 1px solid black;
+  border-collapse:collapse;
+  padding:10px;
+}
+table td button{
+  margin:5px;
+}
+table img{
+  width:80px;
+}
+.main-page-banner, .restaurant-page-banner{
+  background-image: url("https://t4.ftcdn.net/jpg/03/53/68/47/360_F_353684779_sXaY7PHyX6Xb9okW7qjVfARj96YIJMZ1.jpg");
+  background-color: rgb(0, 0, 0, 0.6);
+  background-blend-mode: multiply;
+  padding: 30px;
+  height: 230px;
+  color:white;
+  text-align: center;
+}
+.main-page-banner .input-wrapper{
+  background-color: white;
+  padding: 5px;
+  border: 1px solid white;
+  border-radius: 5px;
+  margin: auto;
+  width: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.main-page-banner .select-input{
+  height: 40px;
+  border: 1px solid #ccc;
+  border-right: 0;
+  width: 35%;
+  min-width: 180px;
+  padding: 0 12px;
+  border-radius: 5px 0 0 5px;
+}
+
+.main-page-banner .search-input{
+  height: 40px;
+  border: 1px solid #ccc;
+  border-left: 0;
+  width: 65%;
+  padding: 0 16px;
+  border-radius: 0 5px 5px 0;
+}
+.restaurant-list-container{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  margin-bottom: 50px;
+}
+.restaurant-wrapper{
+  width: 45%;
+  background-color: #edb755;
+  margin: 10px;
+  padding: 10px;
+  border: 1ps solid #fff;
+  cursor: pointer;
+}
+.restaurant-wrapper .heading-wrapper, .address-wrapper{
+   padding-left: 35px;
+   display: flex;
+   justify-content: flex-start;
+}
+.restaurant-wrapper h5{
+  margin-left: 10px;
+}
+.restaurant-wrapper .address{
+  margin-left: 5px;
+}
+.restaurant-page-banner{
+  font-size: 35px;
+}
+.detail-wrapper{
+  display: flex;
+  background-color: orange;
+}
+.detail-wrapper h4{
+ width:50%;
+}
+.food-item-wrapper{
+  margin-top: 50px;
+  margin-bottom: 50%;
+}
+.food-item-wrapper .list-item{
+  color:orange;
+  font-weight: bold;
+  border-bottom: 1px solid orange;
+  display: flex;
+  text-transform: capitalize;
+}
+.food-item-wrapper .list-item button{
+  color: white;
+  border:none;
+  background-color: orange;
+  padding: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.food-item-wrapper .list-item img{
+  width: 100px;
+  padding-right: 20px;
+}
+.food-item-wrapper .list-item .description{
+  font-weight: lighter;
+}
+.list-item-block-1{
+  width:20%;
+}
+.list-item-block-2{
+  width:80%;
+}
+.list-item-block-3{
+  width:20%;
+}
+.total-wrapper{
+  display:flex;
+  /* flex-direction: column; */
+  flex-wrap: wrap;
+  border-bottom: 1px solid orange;
+  padding-bottom: 20px;
+}
+.total-wrapper .row{
+  display:flex;
+  justify-content: space-between;
+  margin-left: 20%;
+  margin-right: 20%;
+  color:orange;
+}
+.total-wrapper .block-1{
+ width:70%;
+}
+.total-wrapper .block-2{
+ width:30%;
+}
+.total-wrapper .block-2 button{
+  padding: 10px 25px;
+  border:navajowhite;
+  background-color: orange;
+  color:#fff;
+  border-radius: 4px;
+  cursor: pointer;
+  margin:10px;
+}
+
+.auth-container{
+  display:flex;
+}
+
+.login-wrapper, .signup-wrapper{
+  height:400px;
+  border: 1px solid #ccc;
+  margin: 50px;
+  padding: 20px;
+  width:50%;
+  text-align: center;
+}

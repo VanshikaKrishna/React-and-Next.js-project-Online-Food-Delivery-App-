@@ -1,0 +1,77 @@
+import { connectionStr } from "@/app/lib/db";
+import { orderSchema } from "@/app/lib/ordersModel";
+import { restaurantSchema } from "@/app/lib/restaurantModel";
+import mongoose from "mongoose";
+import { NextResponse } from "next/server";
+
+export async function POST(request) {
+    const payload = await request.json();
+    await mongoose.connect(connectionStr);
+    let success = false;
+    const orderObj = new orderSchema(payload)
+    const result = await orderObj.save();
+
+    if (result) {
+        success = true;
+    }
+
+    return NextResponse.json({ result, success })
+}
+export async function GET(request) {
+    const userId = request.nextUrl.searchParams.get('id');
+    let success = false; // 1. Original variable created here
+    
+    await mongoose.connect(connectionStr);
+    let result = await orderSchema.find({ user_id: userId });
+    
+    if (result && result.length > 0) { // Added .length check for safety
+        let restoData = await Promise.all(
+            result.map(async (item) => {
+                let restoInfo = {};
+                restoInfo.data = await restaurantSchema.findOne({ _id: item.resto_id })
+                restoInfo.amount = item.amount;
+                restoInfo.status = item.status;
+                return restoInfo;
+            })
+        )
+        result = restoData;
+        success = true; // 2. REMOVED 'let' HERE so it updates the original variable
+    }
+
+    return NextResponse.json({ result, success })
+}
+
+// export async function GET(request) {
+//     const userId = request.nextUrl.searchParams.get('id');
+//     let success = false
+//     await mongoose.connect(connectionStr);
+//     let result = await orderSchema.find({ user_id: userId });
+//     if (result) {
+//         let restoData = await Promise.all(
+//             result.map(async (item) => {
+//                 let restoInfo = {};
+//                 restoInfo.data = await restaurantSchema.findOne({ _id: item.resto_id })
+//                 restoInfo.amount=item.amount;
+//                 restoInfo.status=item.status;
+//                 return restoInfo;
+//             })
+//         )
+//         result =restoData;
+//         let success = true
+//     }
+
+//     return NextResponse.json({ result, success })
+// }
+
+// export async function GET(request) {
+//     const userId = request.nextUrl.searchParams.get('id');
+//     // let result = userId;
+    
+//     await mongoose.connect(connectionStr);
+//     let result = await orderSchema.find({ user_id: userId });
+//     let success = false
+   
+   
+
+//     return NextResponse.json({ result, success })
+// }
